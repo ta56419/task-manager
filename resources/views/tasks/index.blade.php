@@ -31,16 +31,17 @@
                         @csrf
                         @method('PATCH')
                         @if ($task->isCompleted())
-                            <button type="submit" class="btn btn-sm btn-outline-secondary">Mark Pending</button>
+                            <button type="submit" class="btn btn-sm btn-outline-secondary" aria-label="Mark {{ $task->title }} as pending">Mark Pending</button>
                         @else
-                            <button type="submit" class="btn btn-sm btn-success">Mark Completed</button>
+                            <button type="submit" class="btn btn-sm btn-success" aria-label="Mark {{ $task->title }} as completed">Mark Completed</button>
                         @endif
                     </form>
 
-                    <a href="{{ route('tasks.edit', $task) }}" class="btn btn-sm btn-outline-primary mr-2">Edit</a>
+                    <a href="{{ route('tasks.edit', $task) }}" class="btn btn-sm btn-outline-primary mr-2" aria-label="Edit {{ $task->title }}">Edit</a>
 
                     <button type="button"
                             class="btn btn-sm btn-outline-danger"
+                            aria-label="Delete {{ $task->title }}"
                             data-toggle="modal"
                             data-target="#deleteTaskModal"
                             data-task-title="{{ $task->title }}"
