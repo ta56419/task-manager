@@ -1,28 +1,28 @@
 # Task Manager
 
-A small Laravel 12 application for creating, editing, completing and deleting tasks.
+Simple task manager built with Laravel 12, Bootstrap 4 and SQLite.
 
 ## Overview of Approach
 
-- **MVC:** one `TaskController` with resource routes (except `show`) and a separate `PATCH /tasks/{task}/status` route that switches a task between `pending` and `completed`.
-- **Validation:** `StoreTaskRequest` and `UpdateTaskRequest` keep rules out of the controller. Errors appear in a summary alert at the top of the page and next to each field, and the form keeps the entered values.
-- **Eloquent:** a single `Task` model with `$fillable`, status constants and an `isCompleted()` helper. The list is ordered newest first with `latest()`.
-- **UI:** Blade views with Bootstrap 4.6.2, jQuery and Popper from the official CDN. Create and edit share one `_form` partial. Deleting goes through one reusable confirmation modal that shows the title of the selected task.
-- **Error handling:** every create, update, status change and delete runs inside `try/catch`. Failures are written to the Laravel log and the user sees a short error alert instead of a stack trace. Successful actions show a success alert.
+- Single `TaskController` handling resource routes (excluding `show`) plus `PATCH /tasks/{task}/status` for quick status toggling between `pending` and `completed`.
+- Validation extracted to `StoreTaskRequest` and `UpdateTaskRequest`. Validation errors show up in a top alert and inline next to each field while keeping old input.
+- `Task` Eloquent model with `$fillable`, status constants and an `isCompleted()` helper, ordered newest first via `latest()`.
+- Blade views styled with Bootstrap 4.6.2 (CDN). Create and edit share a single `_form` partial, and deletion goes through one reusable confirmation modal populated with the selected task's title.
+- Write and delete operations are wrapped in `try/catch` blocks — unexpected errors are logged and shown as a clean alert instead of a raw stack trace.
 
 ## Assumptions Made
 
-- The app is used by one person on a local machine, so there is no authentication or user ownership of tasks.
-- SQLite is the default database so the project runs without installing MySQL or PostgreSQL.
-- Tasks are shown newest first, all on one page.
-- A task status is either `pending` or `completed`; new tasks default to `pending`.
+- Single-user local setup, so authentication and user ownership are omitted.
+- SQLite is configured as the default database so the app runs locally without MySQL or PostgreSQL.
+- All tasks are listed on a single page, newest first.
+- Allowed statuses are `pending` and `completed`, with `pending` as the default for new tasks.
 
 ## Local Setup Instructions
 
-Requirements: PHP 8.2 or newer with the `pdo_sqlite` extension, and Composer.
+Requirements: PHP 8.2+ (with `pdo_sqlite`) and Composer.
 
 ```sh
-git clone https://github.com/ta56419/task-manager.git
+git clone [https://github.com/ta56419/task-manager.git](https://github.com/ta56419/task-manager.git)
 cd task-manager
 composer install
 cp .env.example .env
@@ -30,10 +30,3 @@ php artisan key:generate
 touch database/database.sqlite
 php artisan migrate
 php artisan serve
-```
-
-On Windows PowerShell, replace `touch database/database.sqlite` with `New-Item database/database.sqlite`.
-
-Open http://127.0.0.1:8000. The root URL redirects to the task list.
-
-Optional: `php artisan db:seed` adds three sample tasks, and `php artisan test` runs the feature and unit tests against an in-memory SQLite database.
