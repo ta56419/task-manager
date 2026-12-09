@@ -35,3 +35,5 @@ php artisan serve
 On Windows PowerShell, replace `touch database/database.sqlite` with `New-Item database/database.sqlite`.
 
 Open http://127.0.0.1:8000. The root URL redirects to the task list.
+
+Optional: `php artisan db:seed` adds three sample tasks, and `php artisan test` runs the feature and unit tests against an in-memory SQLite database.
