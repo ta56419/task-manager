@@ -42,6 +42,17 @@ class TaskStoreTest extends TestCase
         $this->assertSame(0, Task::count());
     }
 
+    public function test_form_marks_invalid_field_after_failed_submit(): void
+    {
+        $this->from(route('tasks.create'))
+            ->followingRedirects()
+            ->post(route('tasks.store'), ['title' => '', 'status' => 'pending'])
+            ->assertSee('Please fix the following:')
+            ->assertSee('is-invalid', false)
+            ->assertSee('aria-describedby="title-error"', false)
+            ->assertSee('id="title-error"', false);
+    }
+
     public function test_status_must_be_pending_or_completed(): void
     {
         $this->post(route('tasks.store'), [
