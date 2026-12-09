@@ -2,24 +2,29 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Task;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        Task::create([
+            'title' => 'Set up the project repository',
+            'description' => 'Create the repository, add the README and push the first commit.',
+            'status' => Task::STATUS_COMPLETED,
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        Task::create([
+            'title' => 'Review open pull requests',
+            'description' => null,
+            'status' => Task::STATUS_PENDING,
+        ]);
+
+        Task::create([
+            'title' => 'Prepare demo for Friday',
+            'description' => "Show creating, editing and completing tasks.\nKeep it under ten minutes.",
+            'status' => Task::STATUS_PENDING,
         ]);
     }
 }
