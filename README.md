@@ -14,7 +14,7 @@ A small Laravel 12 application for creating, editing, completing and deleting ta
 
 - The app is used by one person on a local machine, so there is no authentication or user ownership of tasks.
 - SQLite is the default database so the project runs without installing MySQL or PostgreSQL.
-- Tasks are shown newest first. Search, filtering, pagination and reordering are out of scope.
+- Tasks are shown newest first, all on one page.
 - A task status is either `pending` or `completed`; new tasks default to `pending`.
 
 ## Local Setup Instructions
