@@ -1,0 +1,52 @@
+body {
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+.app-container {
+    max-width: 860px;
+}
+
+.app-navbar {
+    background-color: #1e293b;
+}
+
+.task-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+}
+
+.task-card .task-title {
+    color: #0f172a;
+    font-size: 1.1rem;
+}
+
+.task-card .task-description {
+    color: #334155;
+    white-space: pre-line;
+}
+
+.task-card .task-meta {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.task-card.is-completed {
+    background-color: #f1f5f9;
+}
+
+.task-card.is-completed .task-title {
+    color: #64748b;
+    text-decoration: line-through;
+}
+
+.task-card.is-completed .task-description {
+    color: #64748b;
+}
+
+.form-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+}
